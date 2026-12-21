@@ -172,7 +172,16 @@ Additional scripts:
 
 ## Deploy
 
-Import the repository on [Vercel](https://vercel.com) or any static host. The Vite preset uses `npm run build` and publishes `dist`. `vercel.json` routes single-page navigation to `index.html`. No server-side environment variables are required.
+Import [`https://github.com/tanveenalharih/beyond-the-signal`](https://github.com/tanveenalharih/beyond-the-signal) on [Vercel](https://vercel.com) (Preset: **Vite**, Build: `npm run build`, Output: `dist`, Production Branch: `main`).
+
+- **SPA Routing:** [`vercel.json`](./vercel.json) rewrites all extension-less paths (`"/((?!.*\\.).*)"`) to `/index.html` so deep routes (`/explore/moon`, `/explore/mars`, `/showcase`, `/relics`, `/story/*`, `/submit`) work. `/sw.js` uses `Cache-Control: public, max-age=0, must-revalidate`.
+- **Public Browser Env Vars (Vercel -> Project Settings -> Environment Variables, scoped per Production / Preview):**
+  - `VITE_API_BASE_URL` — Supabase Edge Function URL (`https://<project-ref>.supabase.co/functions/v1/api`)
+  - `VITE_SUPABASE_URL` — Supabase project URL
+  - `VITE_SUPABASE_ANON_KEY` — Supabase publishable/anon key (safe in browser because RLS protects all tables)
+- **Server-Only Secrets (NEVER put in Vercel `VITE_*` — keep in Supabase Edge Function Secrets only):**
+  - `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `NASA_API_KEY`, `CORS_ALLOWED_ORIGINS` (include your Vercel production URL).
+- **Updating / Rotating Variables:** Vite inlines `VITE_*` at **build time**, so changing a variable in Vercel requires a **redeploy**. For local dev mirroring, copy `.env.example` to `.env` or run `vercel env pull .env.local` (never commit `.env` or `.env.local`).
 
 ## Team
 
