@@ -203,3 +203,5 @@ Supabase Edge Function (/functions/v1/api)
 - **Debug data source indicator:** Press `Alt+Shift+D` or append `?debug=1` on `/explore/moon` or `/explore/mars` to view `live api` vs `local fallback` status.
 - **ML Pilot Study:** See [`ml/artifact_classifier_pilot.ipynb`](./ml/artifact_classifier_pilot.ipynb) and [`ml/README.md`](./ml/README.md); `/submit` includes client-side `"Classify photo"` with human confirmation.
 - **Known Limitations:** Live Supabase/Cloudinary execution requires project credentials in `.env`; the ML dataset is a pilot (<100 samples per class) and uses a client-side heuristic baseline in `/submit` until TF.js weights are exported from the notebook.
+#   b e y o n d - t h e - s i g n a l  
+ 
